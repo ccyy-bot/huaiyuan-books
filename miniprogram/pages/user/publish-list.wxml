@@ -1,0 +1,71 @@
+<!--pages/user/publish-list.wxml-->
+<view class="page">
+  <!-- 状态标签 -->
+  <view class="status-tabs">
+    <view 
+      wx:for="{{statusTabs}}" 
+      wx:key="key"
+      class="tab-item {{currentStatus === item.key ? 'active' : ''}}"
+      bindtap="onStatusTap"
+      data-status="{{item.key}}"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods-list" wx:if="{{goodsList.length > 0}}">
+    <view 
+      wx:for="{{goodsList}}" 
+      wx:key="_id" 
+      class="goods-item"
+    >
+      <view class="goods-info" bindtap="goToDetail" data-id="{{item._id}}">
+        <image class="cover" src="{{item.cover || '/images/default-cover.png'}}"></image>
+        <view class="info">
+          <text class="title">{{item.name}}</text>
+          <view class="meta">
+            <text class="price">¥{{item.price}}</text>
+            <text class="time">{{item.createTimeText}}</text>
+          </view>
+          <view class="status-tag" wx:if="{{item.status === 'onsale'}}">在售</view>
+          <view class="status-tag sold" wx:elif="{{item.status === 'sold'}}">已卖出</view>
+          <view class="status-tag removed" wx:else>已下架</view>
+        </view>
+      </view>
+      
+      <!-- 操作按钮区域 -->
+      <view class="actions">
+        <!-- 在售状态 -->
+        <view class="action-group" wx:if="{{item.status === 'onsale'}}">
+          <view class="action-btn" bindtap="onMarkSold" data-id="{{item._id}}">
+            <text>💰 已卖出</text>
+          </view>
+          <view class="action-btn warning" bindtap="onRemove" data-id="{{item._id}}">
+            <text>📦 下架</text>
+          </view>
+        </view>
+        
+        <!-- 已卖出状态 -->
+        <view class="action-group" wx:elif="{{item.status === 'sold'}}">
+          <view class="action-btn primary" bindtap="onReSale" data-id="{{item._id}}">
+            <text>🔄 重新上架</text>
+          </view>
+        </view>
+        
+        <!-- 已下架状态 -->
+        <view class="action-group" wx:else>
+          <view class="action-btn primary" bindtap="onReSale" data-id="{{item._id}}">
+            <text>🔄 重新上架</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">暂无{{currentStatusLabel}}商品</text>
+  </view>
+</view>

@@ -1,0 +1,138 @@
+/* pages/message/message.wxss */
+.page {
+    background: #F8F8F8;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .session-list {
+    padding: 20rpx;
+  }
+  .session-item {
+    display: flex;
+    align-items: center;
+    padding: 24rpx;
+    background: white;
+    border-radius: 24rpx;
+    margin-bottom: 16rpx;
+  }
+  .avatar {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: 50%;
+    margin-right: 20rpx;
+  }
+  .content {
+    flex: 1;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8rpx;
+  }
+  .name {
+    font-size: 30rpx;
+    font-weight: 500;
+  }
+  .time {
+    font-size: 24rpx;
+    color: #AAA;
+  }
+  .last-msg {
+    font-size: 26rpx;
+    color: #888;
+  }
+  .unread {
+    background: #FF4D4F;
+    color: white;
+    border-radius: 20rpx;
+    padding: 4rpx 12rpx;
+    font-size: 22rpx;
+  }
+  .chat-header {
+    background: #2E8B57;
+    padding: 20rpx 30rpx;
+    display: flex;
+    align-items: center;
+    color: white;
+  }
+  .back-btn {
+    font-size: 40rpx;
+    margin-right: 20rpx;
+  }
+  .chat-content {
+    flex: 1;
+    padding: 20rpx;
+  }
+  .msg-item {
+    display: flex;
+    margin-bottom: 30rpx;
+  }
+  .msg-left {
+    justify-content: flex-start;
+  }
+  .msg-right {
+    justify-content: flex-end;
+  }
+  .msg-avatar {
+    width: 70rpx;
+    height: 70rpx;
+    border-radius: 50%;
+  }
+  .msg-bubble {
+    max-width: 60%;
+    padding: 20rpx 24rpx;
+    border-radius: 20rpx;
+    font-size: 28rpx;
+    word-break: break-all;
+  }
+  .bubble-left {
+    background: white;
+    margin-left: 16rpx;
+  }
+  .bubble-right {
+    background: #2E8B57;
+    color: white;
+    margin-right: 16rpx;
+  }
+  .input-bar {
+    display: flex;
+    padding: 20rpx;
+    background: white;
+    border-top: 1rpx solid #EFEFEF;
+  }
+  .input-bar input {
+    flex: 1;
+    background: #F5F5F5;
+    border-radius: 40rpx;
+    padding: 16rpx 24rpx;
+    margin-right: 20rpx;
+  }
+  .send-btn {
+    background: #2E8B57;
+    color: white;
+    border-radius: 40rpx;
+    padding: 0 30rpx;
+  }
+  .empty-tip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 120rpx 0;
+  }
+  .empty-icon {
+    font-size: 100rpx;
+    margin-bottom: 20rpx;
+  }
+  .empty-text {
+    font-size: 28rpx;
+    color: #999;
+    margin-bottom: 40rpx;
+  }
+  .btn-go {
+    background: #2E8B57;
+    color: #fff;
+    border-radius: 40rpx;
+    padding: 20rpx 60rpx;
+    font-size: 28rpx;
+  }

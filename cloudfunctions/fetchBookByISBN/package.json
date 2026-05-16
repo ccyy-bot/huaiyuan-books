@@ -1,0 +1,6 @@
+{
+  "name": "fetchBookByISBN",
+  "version": "1.0.0",
+  "description": "根据ISBN查询图书信息",
+  "main": "index.js"
+}

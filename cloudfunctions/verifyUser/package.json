@@ -1,0 +1,6 @@
+{
+  "name": "verifyUser",
+  "version": "1.0.0",
+  "description": "用户校园认证（云端存储）",
+  "main": "index.js"
+}

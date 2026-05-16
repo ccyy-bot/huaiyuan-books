@@ -1,0 +1,6 @@
+{
+  "name": "updateGoodsStatus",
+  "version": "1.0.0",
+  "description": "更新商品状态（需校验权限）",
+  "main": "index.js"
+}

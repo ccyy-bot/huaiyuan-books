@@ -1,0 +1,98 @@
+/* pages/user/user.wxss */
+.page {
+    background: #F8F8F8;
+    min-height: 100vh;
+  }
+  .header {
+    background: #2E8B57;
+    padding: 40rpx 30rpx;
+  }
+  .user-info {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+  }
+  
+  .user-info::after {
+    display: none;
+  }
+  .avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    border: 4rpx solid rgba(255,255,255,0.5);
+    margin-right: 24rpx;
+  }
+  .info {
+    display: flex;
+    flex-direction: column;
+  }
+  .nickname-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+  .nickname {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: white;
+  }
+  .verified-badge {
+    font-size: 20rpx;
+    color: #FFD700;
+    background: rgba(255,215,0,0.2);
+    padding: 4rpx 12rpx;
+    border-radius: 16rpx;
+  }
+  .college {
+    font-size: 24rpx;
+    color: rgba(255,255,255,0.8);
+    margin-top: 8rpx;
+  }
+  .stats-grid {
+    display: flex;
+    background: white;
+    padding: 30rpx;
+    margin: 20rpx;
+    border-radius: 24rpx;
+  }
+  .stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .num {
+    font-size: 40rpx;
+    font-weight: bold;
+    color: #2E8B57;
+  }
+  .label {
+    font-size: 24rpx;
+    color: #888;
+    margin-top: 8rpx;
+  }
+  .menu-list {
+    background: white;
+    margin: 20rpx;
+    border-radius: 24rpx;
+    overflow: hidden;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30rpx;
+    border-bottom: 1rpx solid #F0F0F0;
+  }
+  .menu-item:last-child {
+    border-bottom: none;
+  }
+  .arrow {
+    color: #CCC;
+    font-size: 36rpx;
+  }

@@ -1,0 +1,154 @@
+<view class="page">
+  <view class="section-card" wx:if="{{publishType === 'book'}}">
+    <view class="section-header">
+      <text class="section-icon">📖</text>
+      <text class="section-title">图书</text>
+    </view>
+
+    <view class="isbn-row">
+      <view class="isbn-btn" bindtap="scanISBN">
+        <text class="isbn-icon">📷</text>
+        <text>扫描ISBN条码</text>
+      </view>
+      <text class="isbn-hint">自动获取图书信息</text>
+    </view>
+
+    <view class="form-item">
+      <view class="label">商品图片 <text class="required">*</text></view>
+      <view class="upload-area">
+        <block wx:for="{{bookForm.images}}" wx:key="index">
+          <view class="img-item">
+            <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" data-type="book"></image>
+            <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}" data-type="book">×</view>
+          </view>
+        </block>
+        <view class="upload-btn" bindtap="chooseBookImage" wx:if="{{bookForm.images.length < 9}}">
+          <text class="plus">+</text>
+          <text>上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">书名 <text class="required">*</text></view>
+      <input placeholder="请输入书名" value="{{bookForm.name}}" bindinput="onBookInput" data-field="name" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">分类 <text class="required">*</text></view>
+      <picker mode="selector" range="{{categories}}" value="{{bookForm.categoryIndex}}" bindchange="onBookCategoryChange">
+        <view class="picker-value">{{bookForm.category || '请选择分类'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-row">
+      <view class="form-item flex-1">
+        <view class="label">售价 <text class="required">*</text></view>
+        <input type="digit" placeholder="¥" value="{{bookForm.price}}" bindinput="onBookInput" data-field="price" />
+      </view>
+      <view class="form-item flex-1">
+        <view class="label">原价</view>
+        <input type="digit" placeholder="¥ 选填" value="{{bookForm.originPrice}}" bindinput="onBookInput" data-field="originPrice" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">成色 <text class="required">*</text></view>
+      <picker mode="selector" range="{{conditions}}" value="{{bookForm.conditionIndex}}" bindchange="onBookConditionChange">
+        <view class="picker-value">{{bookForm.condition || '请选择成色'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="label">详细描述</view>
+      <textarea placeholder="如有笔记、折痕等情况请说明" value="{{bookForm.description}}" bindinput="onBookInput" data-field="description" maxlength="500" />
+    </view>
+  </view>
+
+  <view class="section-card" wx:if="{{publishType === 'notes'}}">
+    <view class="section-header">
+      <text class="section-icon">📝</text>
+      <text class="section-title">讲义</text>
+    </view>
+
+    <view class="notes-btn-row">
+      <view class="notes-btn" bindtap="openNotesPublish">
+        <text class="notes-btn-icon">📄</text>
+        <text>讲义发布</text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">讲义名称 <text class="required">*</text></view>
+      <input placeholder="请输入讲义名称" value="{{notesForm.name}}" bindinput="onNotesInput" data-field="name" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">课程/科目 <text class="required">*</text></view>
+      <input placeholder="如：高等数学、大学英语" value="{{notesForm.subject}}" bindinput="onNotesInput" data-field="subject" />
+    </view>
+
+    <view class="form-item">
+      <view class="label">讲义图片 <text class="required">*</text></view>
+      <view class="upload-area">
+        <block wx:for="{{notesForm.images}}" wx:key="index">
+          <view class="img-item">
+            <image src="{{item}}" mode="aspectFill" bindtap="previewImage" data-index="{{index}}" data-type="notes"></image>
+            <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}" data-type="notes">×</view>
+          </view>
+        </block>
+        <view class="upload-btn" bindtap="chooseNotesImage" wx:if="{{notesForm.images.length < 9}}">
+          <text class="plus">+</text>
+          <text>上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-row">
+      <view class="form-item flex-1">
+        <view class="label">价格 <text class="required">*</text></view>
+        <input type="digit" placeholder="¥" value="{{notesForm.price}}" bindinput="onNotesInput" data-field="price" />
+      </view>
+      <view class="form-item flex-1">
+        <view class="label">原价</view>
+        <input type="digit" placeholder="¥ 选填" value="{{notesForm.originPrice}}" bindinput="onNotesInput" data-field="originPrice" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <view class="label">讲义描述</view>
+      <textarea placeholder="说明讲义内容、页数等信息" value="{{notesForm.description}}" bindinput="onNotesInput" data-field="description" maxlength="500" />
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-icon">📍</text>
+      <text class="section-title">交易信息</text>
+    </view>
+
+    <view class="form-item">
+      <view class="label">取书/取件校区 <text class="required">*</text></view>
+      <radio-group bindchange="onCampusChange">
+        <label class="radio-item">
+          <radio value="东校区" color="#2E8B57" checked="{{sharedForm.campus === '东校区'}}" />
+          东校区
+        </label>
+        <label class="radio-item">
+          <radio value="西校区" color="#2E8B57" checked="{{sharedForm.campus === '西校区'}}" />
+          西校区
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <view class="label">微信号/手机号 <text class="required">*</text></view>
+      <input placeholder="便于买家联系你" value="{{sharedForm.contact}}" bindinput="onSharedInput" data-field="contact" />
+    </view>
+  </view>
+
+  <view class="publish-actions">
+    <button class="btn-book" bindtap="submitBook" wx:if="{{publishType === 'book'}}">发布图书</button>
+    <button class="btn-notes" bindtap="submitNotes" wx:if="{{publishType === 'notes'}}">发布讲义</button>
+  </view>
+</view>

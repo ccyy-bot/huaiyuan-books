@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="header">
+    <view class="header-content">
+      <text class="header-title">怀院二手书</text>
+      <text class="header-subtitle">好书遇见下一位主人</text>
+    </view>
+  </view>
+
+  <view class="search-bar">
+    <view class="search-icon-wrap">
+      <image class="search-icon-img" src="/images/search.png" mode="aspectFit" wx:if="{{false}}" />
+      <text class="search-icon-fallback">🔍</text>
+    </view>
+    <input placeholder="搜教材、小说、考研资料..." placeholder-class="placeholder" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" value="{{keyword}}" />
+    <view wx:if="{{keyword}}" class="clear-btn" bindtap="clearSearch">×</view>
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <view class="section-label">商品分类</view>
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view
+      class="category-chip {{currentCategory === item.name ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="name"
+      bindtap="onCategoryTap"
+      data-category="{{item.name}}"
+    >
+      <text class="chip-icon">{{item.icon}}</text>
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="goods-waterfall">
+    <block wx:for="{{goodsList}}" wx:key="_id">
+      <view class="goods-card {{item.isSold || item.isRemoved ? 'disabled' : ''}}" bindtap="goToDetail" data-id="{{item._id}}">
+        <view class="goods-img-wrap">
+          <image class="goods-img" src="{{item.cover || '/images/default-cover.png'}}" mode="aspectFill" lazy-load />
+          <view class="condition-badge" wx:if="{{!item.isSold && !item.isRemoved}}">
+            <text>{{item.condition}}</text>
+          </view>
+          <view class="status-mask" wx:if="{{item.isSold}}">
+            <view class="status-tag sold">已售出</view>
+          </view>
+          <view class="status-mask" wx:elif="{{item.isRemoved}}">
+            <view class="status-tag removed">已下架</view>
+          </view>
+        </view>
+        <view class="goods-info">
+          <text class="goods-title">{{item.name}}</text>
+          <view class="goods-price-row">
+            <view class="price-block">
+              <text class="price-symbol" wx:if="{{!item.isSold && !item.isRemoved}}">¥</text>
+              <text class="price-value">{{item.isSold || item.isRemoved ? '已成交' : item.price}}</text>
+              <text class="origin-price" wx:if="{{item.originPrice && !item.isSold && !item.isRemoved}}">¥{{item.originPrice}}</text>
+            </view>
+          </view>
+          <view class="goods-footer">
+            <view class="campus-tag">
+              <text class="campus-dot">●</text>
+              <text>{{item.campus}}</text>
+            </view>
+            <text class="goods-time">{{item.createTimeText || ''}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="list-footer">
+    <view class="loading-row" wx:if="{{hasMore && goodsList.length > 0}}">
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+    </view>
+    <view class="end-row" wx:elif="{{!hasMore && goodsList.length > 0}}">
+      <view class="end-line"></view>
+      <text class="end-text">已经到底了</text>
+      <view class="end-line"></view>
+    </view>
+    <view class="empty-state" wx:if="{{goodsList.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-title">暂无商品</text>
+      <text class="empty-desc">换个关键词试试吧</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,95 @@
+.page {
+  min-height: 100vh;
+  background: #F7F6F3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 40rpx;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.entry-header {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.entry-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 12rpx;
+}
+
+.entry-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.entry-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  box-sizing: border-box;
+}
+
+.entry-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 48rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease;
+}
+
+.entry-card:active {
+  transform: scale(0.97);
+}
+
+.book-card {
+  border: 2rpx solid rgba(46, 139, 87, 0.15);
+}
+
+.notes-card {
+  border: 2rpx solid rgba(91, 127, 255, 0.15);
+}
+
+.card-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.book-icon {
+  background: linear-gradient(135deg, rgba(46, 139, 87, 0.1), rgba(61, 160, 109, 0.15));
+}
+
+.notes-icon {
+  background: linear-gradient(135deg, rgba(91, 127, 255, 0.1), rgba(123, 159, 255, 0.15));
+}
+
+.card-icon {
+  font-size: 56rpx;
+}
+
+.card-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 10rpx;
+}
+
+.card-desc {
+  font-size: 26rpx;
+  color: #999;
+}

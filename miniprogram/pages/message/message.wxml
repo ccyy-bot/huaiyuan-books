@@ -1,0 +1,47 @@
+<!--pages/message/message.wxml-->
+<view class="page">
+  <block wx:if="{{!targetOpenid}}">
+    <!-- 会话列表 -->
+    <view class="session-list">
+      <block wx:for="{{sessions}}" wx:key="sessionId">
+        <view class="session-item" bindtap="enterChat" data-session="{{item}}">
+          <image class="avatar" src="{{item.otherAvatar || '/images/default-avatar.png'}}"></image>
+          <view class="content">
+            <view class="top">
+              <text class="name">{{item.otherName}}</text>
+              <text class="time">{{item.lastTime}}</text>
+            </view>
+            <view class="last-msg">{{item.lastMsg}}</view>
+          </view>
+          <view class="unread" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount}}</view>
+        </view>
+      </block>
+      <view wx:if="{{sessions.length === 0}}" class="empty-tip">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">暂无消息，去逛逛吧~</text>
+        <button class="btn-go" bindtap="goToIndex">去首页</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 聊天界面 -->
+    <view class="chat-header">
+      <view class="back-btn" bindtap="backToList">←</view>
+      <text class="title">{{targetName}}</text>
+    </view>
+    <scroll-view class="chat-content" scroll-y scroll-into-view="msg-{{messages.length-1}}" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}" class="msg-item {{item.senderId === myOpenid ? 'msg-right' : 'msg-left'}}">
+        <image wx:if="{{item.senderId !== myOpenid}}" class="msg-avatar" src="{{targetAvatar}}"></image>
+        <view class="msg-bubble {{item.senderId === myOpenid ? 'bubble-right' : 'bubble-left'}}">
+          {{item.content}}
+        </view>
+        <image wx:if="{{item.senderId === myOpenid}}" class="msg-avatar" src="{{myAvatar}}"></image>
+      </view>
+    </scroll-view>
+    <view class="input-bar">
+      <input placeholder="输入消息..." value="{{inputMsg}}" bindinput="onInputMsg" confirm-type="send" bindconfirm="sendMsg" />
+      <button class="send-btn" bindtap="sendMsg">发送</button>
+    </view>
+  </block>
+</view>

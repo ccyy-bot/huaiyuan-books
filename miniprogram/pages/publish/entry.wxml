@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="entry-header">
+    <text class="entry-title">发布</text>
+    <text class="entry-desc">选择你要发布的内容类型</text>
+  </view>
+
+  <view class="entry-cards">
+    <view class="entry-card book-card" bindtap="goToBook">
+      <view class="card-icon-wrap book-icon">
+        <text class="card-icon">📖</text>
+      </view>
+      <text class="card-title">图书</text>
+      <text class="card-desc">出售二手教材、课外书、考研资料</text>
+    </view>
+
+    <view class="entry-card notes-card" bindtap="goToNotes">
+      <view class="card-icon-wrap notes-icon">
+        <text class="card-icon">📝</text>
+      </view>
+      <text class="card-title">讲义</text>
+      <text class="card-desc">分享课程笔记、复习资料、学习心得</text>
+    </view>
+  </view>
+</view>

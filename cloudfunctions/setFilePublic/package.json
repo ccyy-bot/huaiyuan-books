@@ -1,0 +1,9 @@
+{
+  "name": "setFilePublic",
+  "version": "1.0.0",
+  "description": "批量设置云存储文件为公开可读",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

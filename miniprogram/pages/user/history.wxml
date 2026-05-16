@@ -1,0 +1,69 @@
+<!--pages/user/history.wxml-->
+<view class="page">
+  <!-- 头部操作 -->
+  <view class="header">
+    <text class="title">浏览记录</text>
+    <view class="right-group">
+      <view 
+        class="edit-btn" 
+        bindtap="toggleEdit"
+      >{{editMode ? '完成' : '编辑'}}</view>
+      <view 
+        class="clear-btn" 
+        bindtap="clearHistory" 
+        wx:if="{{!editMode && historyGoods.length > 0}}"
+      >清空</view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods-list" wx:if="{{historyGoods.length > 0}}">
+    <view 
+      wx:for="{{historyGoods}}" 
+      wx:key="_id" 
+      class="goods-item"
+    >
+      <!-- 选择框 - 仅编辑模式显示 -->
+      <view 
+        class="checkbox-wrap" 
+        wx:if="{{editMode}}"
+        catchtap="toggleSelect"
+        data-id="{{item._id}}"
+      >
+        <view class="checkbox-inner {{selectedMap[item._id] ? 'checked' : ''}}">
+          <text wx:if="{{selectedMap[item._id]}}">✓</text>
+        </view>
+      </view>
+      
+      <view class="goods-info" bindtap="goToDetail" data-id="{{item._id}}">
+        <image class="cover" src="{{item.cover || '/images/default-cover.png'}}"></image>
+        <view class="info">
+          <text class="title">{{item.name}}</text>
+          <text class="price">¥{{item.price}}</text>
+          <text class="time">浏览于 {{item.viewTimeText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{historyGoods.length === 0}}">
+    <text class="empty-icon">👀</text>
+    <text class="empty-text">暂无浏览记录</text>
+    <button class="btn-go" bindtap="goToIndex">去逛逛</button>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar" wx:if="{{editMode && historyGoods.length > 0}}">
+    <view class="checkbox-all" bindtap="toggleAllSelect" catchtap="toggleAllSelect">
+      <view class="checkbox-inner {{allSelected ? 'checked' : ''}}">
+        <text wx:if="{{allSelected}}">✓</text>
+      </view>
+      <text>全选</text>
+    </view>
+    <view class="bottom-btns">
+      <view class="btn btn-collect" bindtap="collectSelected">收藏</view>
+      <view class="btn btn-delete" bindtap="deleteSelected">删除</view>
+    </view>
+  </view>
+</view>
