@@ -1,7 +1,7 @@
 const db = wx.cloud.database()
 const app = getApp()
 const { getConditionInfo } = require('../../config/constants')
-const { convertCloudImages, isValidImagePath } = require('../../utils/image')
+const { convertCloudImages, convertCloudImageArray } = require('../../utils/image')
 
 Page({
   data: {
@@ -42,11 +42,7 @@ Page({
 
       const conditionInfo = getConditionInfo(goods.condition)
 
-      goods.images = (goods.images || []).map(img => {
-        if (!img) return '/images/default-cover.png'
-        if (isValidImagePath(img)) return img
-        return '/images/default-cover.png'
-      })
+      goods.images = await convertCloudImageArray(goods.images || [])
 
       this.setData({
         goods,

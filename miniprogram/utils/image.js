@@ -52,6 +52,51 @@ async function convertCloudImages(goodsList) {
   return goodsList
 }
 
+async function convertCloudImageArray(imageList) {
+  if (!imageList || imageList.length === 0) {
+    return ['/images/default-cover.png']
+  }
+
+  const cloudFiles = []
+  const indexMap = []
+
+  imageList.forEach((img, i) => {
+    if (isCloudFileID(img)) {
+      cloudFiles.push(fixCloudPath(img))
+      indexMap.push(i)
+    }
+  })
+
+  if (cloudFiles.length === 0) {
+    return imageList.map(img => {
+      if (!img) return DEFAULT_COVER
+      if (isHttpUrl(img)) return img
+      return DEFAULT_COVER
+    })
+  }
+
+  try {
+    const result = await wx.cloud.getTempFileURL({ fileList: cloudFiles })
+    const fileMap = {}
+    result.fileList.forEach(item => {
+      fileMap[item.fileID] = item.tempFileURL
+    })
+
+    const converted = [...imageList]
+    indexMap.forEach((imgIndex, i) => {
+      converted[imgIndex] = fileMap[cloudFiles[i]] || DEFAULT_COVER
+    })
+
+    return converted.map(img => {
+      if (!img) return DEFAULT_COVER
+      return img
+    })
+  } catch (err) {
+    console.error('批量转换图片数组失败:', err)
+    return imageList.map(() => DEFAULT_COVER)
+  }
+}
+
 async function convertSingleCloudImage(fileID) {
   if (!fileID || !isCloudFileID(fileID)) return DEFAULT_COVER
 
@@ -95,6 +140,7 @@ module.exports = {
   isCloudFileID,
   isHttpUrl,
   convertCloudImages,
+  convertCloudImageArray,
   convertSingleCloudImage,
   batchConvertCloudCovers,
   isValidImagePath

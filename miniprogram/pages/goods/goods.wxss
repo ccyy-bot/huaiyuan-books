@@ -49,7 +49,7 @@
 .condition-badge-right {
   position: absolute;
   right: 24rpx;
-  top: 24rpx;
+  bottom: 24rpx;
   background: #E8F5E9;
   color: #2E8B57;
   padding: 8rpx 20rpx;

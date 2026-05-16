@@ -12,6 +12,8 @@ Page({
     bookForm: {
       images: [],
       name: '',
+      publisher: '',
+      edition: '',
       category: CATEGORIES[0],
       categoryIndex: 0,
       price: '',
@@ -55,57 +57,8 @@ Page({
     })
   },
 
-  scanISBN() {
-    wx.scanCode({
-      onlyFromCamera: true,
-      scanType: ['barCode', 'ean13', 'ean8'],
-      success: (res) => {
-        const isbn = res.result.replace(/[^0-9]/g, '')
-        if (isbn.length < 10) {
-          wx.showToast({ title: '未识别到有效ISBN', icon: 'none' })
-          return
-        }
-
-        wx.showLoading({ title: '获取图书信息...' })
-        this.fetchBookInfo(isbn)
-      },
-      fail: (err) => {
-        if (err.errMsg !== 'scanCode:fail cancel') {
-          wx.showToast({ title: '扫描失败', icon: 'none' })
-        }
-      }
-    })
-  },
-
-  fetchBookInfo(isbn) {
-    wx.cloud.callFunction({
-      name: 'fetchBookByISBN',
-      data: { isbn }
-    }).then(res => {
-      wx.hideLoading()
-      if (res.result && res.result.success) {
-        const book = res.result.data
-        this.setData({
-          'bookForm.name': book.title || '',
-          'bookForm.description': (book.summary || book.subtitle || '')
-        })
-        wx.showToast({ title: '已自动填充图书信息', icon: 'success' })
-      } else {
-        wx.showModal({
-          title: '未找到图书',
-          content: `ISBN: ${isbn}\n请手动填写图书信息`,
-          showCancel: false
-        })
-      }
-    }).catch(err => {
-      wx.hideLoading()
-      console.error('获取图书信息失败:', err)
-      wx.showModal({
-        title: '获取失败',
-        content: `ISBN: ${isbn}\n请手动填写图书信息`,
-        showCancel: false
-      })
-    })
+  openBookPublish() {
+    wx.showToast({ title: '请在下方填写图书信息', icon: 'none' })
   },
 
   chooseBookImage() {
@@ -233,6 +186,8 @@ Page({
     const { bookForm, sharedForm } = this.data
 
     if (!bookForm.name) return wx.showToast({ title: '请输入书名', icon: 'none' })
+    if (!bookForm.publisher) return wx.showToast({ title: '请输入出版社', icon: 'none' })
+    if (!bookForm.edition) return wx.showToast({ title: '请输入版本号', icon: 'none' })
     if (!bookForm.price || isNaN(bookForm.price)) return wx.showToast({ title: '请输入有效价格', icon: 'none' })
     if (!sharedForm.contact) return wx.showToast({ title: '请输入联系方式', icon: 'none' })
     if (bookForm.images.length === 0) return wx.showToast({ title: '请至少上传一张图片', icon: 'none' })
@@ -281,6 +236,8 @@ Page({
     if (type === 'book') {
       goodsData.category = formData.category
       goodsData.condition = formData.condition
+      goodsData.publisher = formData.publisher
+      goodsData.edition = formData.edition
       goodsData.description = formData.description
     } else {
       goodsData.category = '讲义资料'
@@ -296,6 +253,8 @@ Page({
         bookForm: {
           images: [],
           name: '',
+          publisher: '',
+          edition: '',
           category: CATEGORIES[0],
           categoryIndex: 0,
           price: '',

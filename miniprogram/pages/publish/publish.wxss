@@ -39,8 +39,8 @@
   margin-bottom: 28rpx;
 }
 
-.isbn-btn {
-  display: flex;
+.book-publish-btn {
+  display: inline-flex;
   align-items: center;
   gap: 8rpx;
   background: linear-gradient(135deg, #2E8B57, #3DA06D);
@@ -52,13 +52,8 @@
   box-shadow: 0 4rpx 12rpx rgba(46, 139, 87, 0.2);
 }
 
-.isbn-icon {
+.book-publish-icon {
   font-size: 28rpx;
-}
-
-.isbn-hint {
-  font-size: 22rpx;
-  color: #AAA;
 }
 
 .notes-btn-row {

@@ -6,11 +6,10 @@
     </view>
 
     <view class="isbn-row">
-      <view class="isbn-btn" bindtap="scanISBN">
-        <text class="isbn-icon">📷</text>
-        <text>扫描ISBN条码</text>
+      <view class="book-publish-btn" bindtap="openBookPublish">
+        <text class="book-publish-icon">📖</text>
+        <text>图书发布</text>
       </view>
-      <text class="isbn-hint">自动获取图书信息</text>
     </view>
 
     <view class="form-item">
@@ -32,6 +31,17 @@
     <view class="form-item">
       <view class="label">书名 <text class="required">*</text></view>
       <input placeholder="请输入书名" value="{{bookForm.name}}" bindinput="onBookInput" data-field="name" />
+    </view>
+
+    <view class="form-row">
+      <view class="form-item flex-1">
+        <view class="label">出版社 <text class="required">*</text></view>
+        <input placeholder="请输入出版社" value="{{bookForm.publisher}}" bindinput="onBookInput" data-field="publisher" />
+      </view>
+      <view class="form-item flex-1">
+        <view class="label">版本号 <text class="required">*</text></view>
+        <input placeholder="如：第3版" value="{{bookForm.edition}}" bindinput="onBookInput" data-field="edition" />
+      </view>
     </view>
 
     <view class="form-item">

@@ -18,6 +18,8 @@
     <view class="meta-row">
       <text>发布者：{{goods.sellerName}}</text>
       <text>发布时间：{{goods.createTimeText}}</text>
+      <text wx:if="{{goods.publisher}}">出版社：{{goods.publisher}}</text>
+      <text wx:if="{{goods.edition}}">版本：{{goods.edition}}</text>
     </view>
   </view>
 

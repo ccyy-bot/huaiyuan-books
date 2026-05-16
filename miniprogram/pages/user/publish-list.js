@@ -2,7 +2,7 @@ const app = getApp()
 const db = wx.cloud.database()
 const { GOODS_STATUS } = require('../../config/constants')
 const { callCloud } = require('../../utils/request')
-const { isValidImagePath } = require('../../utils/image')
+const { convertCloudImages } = require('../../utils/image')
 
 Page({
   data: {
@@ -44,12 +44,6 @@ Page({
       const processedList = res.data.map(goods => {
         const date = new Date(goods.createdAt)
 
-        if (!goods.cover) {
-          goods.cover = '/images/default-cover.png'
-        } else if (!isValidImagePath(goods.cover)) {
-          goods.cover = '/images/default-cover.png'
-        }
-
         return {
           ...goods,
           createTimeText: `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`,
@@ -57,6 +51,8 @@ Page({
             : (goods.status === GOODS_STATUS.SOLD ? '已卖出' : '已下架')
         }
       })
+
+      await convertCloudImages(processedList)
 
       this.setData({ goodsList: processedList })
     } catch (err) {
