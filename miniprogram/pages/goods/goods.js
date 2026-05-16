@@ -137,13 +137,13 @@ Page({
   },
 
   contactSeller() {
-    const { goods } = this.data
+    const { goods, rawCover } = this.data
     if (!goods.sellerOpenid) {
       wx.showToast({ title: '无法获取卖家信息', icon: 'none' })
       return
     }
     wx.navigateTo({
-      url: `/pages/message/message?targetOpenid=${goods.sellerOpenid}&goodsId=${goods._id}&goodsName=${goods.name}`
+      url: `/pages/message/message?targetOpenid=${goods.sellerOpenid}&goodsId=${goods._id}&goodsName=${encodeURIComponent(goods.name)}&goodsCover=${encodeURIComponent(rawCover || '')}`
     })
   },
 

@@ -2,6 +2,12 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 
+const STATUS_TEXT_MAP = {
+  sold: '已卖出',
+  removed: '已下架',
+  onsale: '已重新上架'
+}
+
 exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext()
   const { goodsId, status } = event
@@ -24,9 +30,29 @@ exports.main = async (event, context) => {
       return { success: false, message: '无权操作此商品' }
     }
 
+    const oldStatus = goods.data.status
+
     await db.collection('goods').doc(goodsId).update({
       data: { status, updatedAt: db.serverDate() }
     })
+
+    if (oldStatus !== status) {
+      await db.collection('notifications').add({
+        data: {
+          userId: wxContext.OPENID,
+          type: 'status_change',
+          goodsId: goodsId,
+          goodsName: goods.data.name,
+          goodsCover: goods.data.cover || '',
+          oldStatus: oldStatus,
+          newStatus: status,
+          title: '商品状态变更',
+          content: `《${goods.data.name}》${STATUS_TEXT_MAP[status] || '状态已更新'}`,
+          isRead: false,
+          createdAt: db.serverDate()
+        }
+      })
+    }
 
     return { success: true, message: '操作成功' }
   } catch (err) {

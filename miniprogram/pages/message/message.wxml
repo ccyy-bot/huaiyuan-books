@@ -1,46 +1,116 @@
 <!--pages/message/message.wxml-->
 <view class="page">
   <block wx:if="{{!targetOpenid}}">
-    <!-- 会话列表 -->
-    <view class="session-list">
+    <view class="tab-bar">
+      <view class="tab-item {{currentTab === 'chat' ? 'tab-active' : ''}}" bindtap="onTabSwitch" data-tab="chat">
+        <text>消息</text>
+        <view class="tab-badge" wx:if="{{totalUnread > 0}}">{{totalUnread > 99 ? '99+' : totalUnread}}</view>
+      </view>
+      <view class="tab-item {{currentTab === 'notify' ? 'tab-active' : ''}}" bindtap="onTabSwitch" data-tab="notify">
+        <text>通知</text>
+        <view class="tab-dot" wx:if="{{notifUnread > 0}}"></view>
+      </view>
+    </view>
+
+    <view class="session-list" wx:if="{{currentTab === 'chat'}}">
       <block wx:for="{{sessions}}" wx:key="sessionId">
-        <view class="session-item" bindtap="enterChat" data-session="{{item}}">
-          <image class="avatar" src="{{item.otherAvatar || '/images/default-avatar.png'}}"></image>
+        <view class="session-item {{item.isPinned ? 'session-pinned' : ''}}" bindtap="enterChat" bindlongpress="onSessionLongPress" data-session="{{item}}">
+          <view class="avatar-wrap">
+            <image class="avatar" src="{{item.goodsCover || '/images/default-cover.png'}}" mode="aspectFill"></image>
+            <view class="unread-badge" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</view>
+          </view>
           <view class="content">
             <view class="top">
-              <text class="name">{{item.otherName}}</text>
+              <view class="name-row">
+                <view class="pin-icon" wx:if="{{item.isPinned}}">📌</view>
+                <text class="name">{{item.otherName}}</text>
+              </view>
               <text class="time">{{item.lastTime}}</text>
             </view>
+            <view class="goods-tag" wx:if="{{item.goodsName}}" catchtap="goToGoods" data-goods-id="{{item.goodsId}}">{{item.goodsName}}</view>
             <view class="last-msg">{{item.lastMsg}}</view>
           </view>
-          <view class="unread" wx:if="{{item.unreadCount > 0}}">{{item.unreadCount}}</view>
         </view>
       </block>
       <view wx:if="{{sessions.length === 0}}" class="empty-tip">
         <text class="empty-icon">💬</text>
-        <text class="empty-text">暂无消息，去逛逛吧~</text>
-        <button class="btn-go" bindtap="goToIndex">去首页</button>
+        <text class="empty-text">暂无消息</text>
+        <text class="empty-desc">你发布的商品有人咨询时，消息会出现在这里</text>
+        <button class="btn-go" bindtap="goToIndex">去首页逛逛</button>
+      </view>
+    </view>
+
+    <view class="notif-list" wx:if="{{currentTab === 'notify'}}">
+      <block wx:for="{{notifications}}" wx:key="_id">
+        <view class="notif-item {{item.isRead ? '' : 'notif-unread'}}" bindtap="markNotifRead" data-id="{{item._id}}" data-goods-id="{{item.goodsId}}">
+          <image class="notif-cover" src="{{item.goodsCover || '/images/default-cover.png'}}" mode="aspectFill"></image>
+          <view class="notif-content">
+            <view class="notif-top">
+              <text class="notif-title">{{item.title}}</text>
+              <text class="notif-time">{{item.timeText}}</text>
+            </view>
+            <text class="notif-desc">{{item.content}}</text>
+          </view>
+          <view class="notif-dot" wx:if="{{!item.isRead}}"></view>
+        </view>
+      </block>
+      <view wx:if="{{notifications.length === 0}}" class="empty-tip">
+        <text class="empty-icon">🔔</text>
+        <text class="empty-text">暂无通知</text>
+        <text class="empty-desc">商品状态变更通知会显示在这里</text>
       </view>
     </view>
   </block>
 
   <block wx:else>
-    <!-- 聊天界面 -->
     <view class="chat-header">
       <view class="back-btn" bindtap="backToList">←</view>
-      <text class="title">{{targetName}}</text>
+      <view class="header-info" wx:if="{{goodsId}}" bindtap="goToGoods" data-goods-id="{{goodsId}}">
+        <image class="header-goods-cover" src="{{goodsCover || '/images/default-cover.png'}}" mode="aspectFill"></image>
+        <view class="header-text">
+          <text class="title">{{targetName}}</text>
+          <view class="header-meta" wx:if="{{goodsPrice || goodsCondition}}">
+            <text class="header-price" wx:if="{{goodsPrice}}">¥{{goodsPrice}}</text>
+            <text class="header-condition" wx:if="{{goodsCondition}}">{{goodsCondition}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="header-info" wx:else>
+        <text class="title">{{targetName}}</text>
+      </view>
     </view>
     <scroll-view class="chat-content" scroll-y scroll-into-view="msg-{{messages.length-1}}" enhanced show-scrollbar="{{false}}">
-      <view wx:for="{{messages}}" wx:key="_id" id="msg-{{index}}" class="msg-item {{item.senderId === myOpenid ? 'msg-right' : 'msg-left'}}">
-        <image wx:if="{{item.senderId !== myOpenid}}" class="msg-avatar" src="{{targetAvatar}}"></image>
-        <view class="msg-bubble {{item.senderId === myOpenid ? 'bubble-right' : 'bubble-left'}}">
-          {{item.content}}
+      <block wx:for="{{messages}}" wx:key="_id">
+        <view wx:if="{{item.type === 'time'}}" class="time-divider">
+          <text>{{item.timeText}}</text>
         </view>
-        <image wx:if="{{item.senderId === myOpenid}}" class="msg-avatar" src="{{myAvatar}}"></image>
-      </view>
+
+        <view wx:elif="{{item.type === 'image'}}" id="msg-{{index}}" class="msg-item {{item.senderId === myOpenid ? 'msg-right' : 'msg-left'}}">
+          <image wx:if="{{item.senderId !== myOpenid}}" class="msg-avatar" src="{{targetAvatar || '/images/default-avatar.png'}}"></image>
+          <image class="msg-image {{item.senderId === myOpenid ? 'image-right' : 'image-left'}}" src="{{item.imageTempUrl || '/images/default-cover.png'}}" mode="aspectFill" bindtap="previewMsgImage" data-url="{{item.imageTempUrl}}"></image>
+          <image wx:if="{{item.senderId === myOpenid}}" class="msg-avatar" src="{{myAvatar || '/images/default-avatar.png'}}"></image>
+        </view>
+
+        <view wx:else id="msg-{{index}}" class="msg-item {{item.senderId === myOpenid ? 'msg-right' : 'msg-left'}}">
+          <image wx:if="{{item.senderId !== myOpenid}}" class="msg-avatar" src="{{targetAvatar || '/images/default-avatar.png'}}"></image>
+          <view class="msg-bubble {{item.senderId === myOpenid ? 'bubble-right' : 'bubble-left'}}" bindlongpress="copyMsg" data-content="{{item.content}}">
+            {{item.content}}
+          </view>
+          <image wx:if="{{item.senderId === myOpenid}}" class="msg-avatar" src="{{myAvatar || '/images/default-avatar.png'}}"></image>
+        </view>
+      </block>
     </scroll-view>
+
+    <view class="quick-reply-bar" wx:if="{{showQuickReply}}">
+      <scroll-view class="quick-reply-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="quick-reply-btn" wx:for="{{quickReplies}}" wx:key="*this" bindtap="sendQuickReply" data-text="{{item}}">{{item}}</view>
+      </scroll-view>
+    </view>
+
     <view class="input-bar">
+      <view class="input-btn" bindtap="chooseImage">📷</view>
       <input placeholder="输入消息..." value="{{inputMsg}}" bindinput="onInputMsg" confirm-type="send" bindconfirm="sendMsg" />
+      <view class="input-btn {{showQuickReply ? 'input-btn-active' : ''}}" bindtap="toggleQuickReply">⚡</view>
       <button class="send-btn" bindtap="sendMsg">发送</button>
     </view>
   </block>
