@@ -1,236 +1,223 @@
 .page {
-  padding: 24rpx;
-  background: #F7F6F3;
   min-height: 100vh;
-  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #F7F6F3;
+  padding-bottom: 40rpx;
 }
 
-.section-card {
+.header {
   background: #FFFFFF;
-  border: 2rpx dashed #D0D0D0;
-  border-radius: 24rpx;
-  padding: 28rpx;
-  margin-bottom: 24rpx;
-}
-
-.section-header {
+  padding: 20rpx 30rpx;
   display: flex;
   align-items: center;
-  gap: 10rpx;
-  margin-bottom: 24rpx;
-  padding-bottom: 16rpx;
-  border-bottom: 1rpx solid #F0F0F0;
 }
 
-.section-icon {
-  font-size: 36rpx;
+.back-btn {
+  font-size: 44rpx;
+  color: #333;
+  padding: 8rpx;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-right: 60rpx;
+}
+
+.form-section {
+  background: #FFFFFF;
+  margin-bottom: 16rpx;
 }
 
 .section-title {
-  font-size: 32rpx;
-  font-weight: 700;
-  color: #1A1A1A;
+  padding: 24rpx 30rpx 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
 }
 
-.isbn-row {
+.form-cell {
   display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin-bottom: 28rpx;
+  align-items: flex-start;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #F5F5F5;
 }
 
-.book-publish-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8rpx;
-  background: linear-gradient(135deg, #2E8B57, #3DA06D);
-  color: #FFFFFF;
-  font-size: 26rpx;
-  font-weight: 500;
-  padding: 14rpx 28rpx;
-  border-radius: 36rpx;
-  box-shadow: 0 4rpx 12rpx rgba(46, 139, 87, 0.2);
+.form-cell:last-child {
+  border-bottom: none;
 }
 
-.book-publish-icon {
+.cell-label {
+  width: 160rpx;
   font-size: 28rpx;
+  color: #333;
+  flex-shrink: 0;
+  padding-top: 4rpx;
 }
 
-.notes-btn-row {
-  margin-bottom: 24rpx;
-}
-
-.notes-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8rpx;
-  background: linear-gradient(135deg, #5B7FFF, #7B9FFF);
-  color: #FFFFFF;
-  font-size: 26rpx;
-  font-weight: 500;
-  padding: 14rpx 28rpx;
-  border-radius: 36rpx;
-  box-shadow: 0 4rpx 12rpx rgba(91, 127, 255, 0.2);
-}
-
-.notes-btn-icon {
-  font-size: 28rpx;
-}
-
-.form-item {
-  margin-bottom: 24rpx;
-}
-
-.form-item.flex-1 {
+.cell-value {
   flex: 1;
-  margin-bottom: 24rpx;
-}
-
-.form-row {
-  display: flex;
-  gap: 20rpx;
-}
-
-.label {
-  font-size: 26rpx;
-  color: #555;
-  margin-bottom: 12rpx;
-  font-weight: 500;
-}
-
-.required {
-  color: #FF4D4F;
-  margin-left: 4rpx;
-}
-
-input,
-.picker-value {
-  border: 1px solid #E8E8E8;
-  border-radius: 16rpx;
-  padding: 0 24rpx;
   font-size: 28rpx;
-  background: #FAFAFA;
-  width: 100%;
-  box-sizing: border-box;
-  height: 88rpx;
-  line-height: 88rpx;
   color: #333;
+  text-align: right;
 }
 
-textarea {
-  border: 1px solid #E8E8E8;
-  border-radius: 16rpx;
-  padding: 20rpx 24rpx;
-  font-size: 28rpx;
-  background: #FAFAFA;
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 140rpx;
-  line-height: 1.5;
-  color: #333;
-}
-
-input::placeholder,
-textarea::placeholder {
+.cell-value.placeholder {
   color: #B0B0B0;
 }
 
-.picker-value {
+.textarea-wrapper {
+  flex: 1;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.textarea-count {
+  font-size: 24rpx;
+  color: #B0B0B0;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+.price-wrapper {
   display: flex;
   align-items: center;
-  color: #333;
 }
 
-.upload-area {
+.price-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+}
+
+.price-unit {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 8rpx;
+}
+
+.upload-section {
+  padding: 16rpx 30rpx 24rpx;
+}
+
+.upload-grid {
   display: flex;
   flex-wrap: wrap;
+  gap: 16rpx;
 }
 
-.img-item {
-  width: 150rpx;
-  height: 150rpx;
-  margin-right: 14rpx;
-  margin-bottom: 14rpx;
+.upload-item {
+  width: 200rpx;
+  height: 200rpx;
   position: relative;
-  border-radius: 16rpx;
-  overflow: hidden;
 }
 
-.img-item image {
+.upload-image {
   width: 100%;
   height: 100%;
+  border-radius: 12rpx;
+  display: block;
 }
 
 .delete-btn {
   position: absolute;
-  top: -8rpx;
-  right: -8rpx;
-  width: 38rpx;
-  height: 38rpx;
-  background: #FF4D4F;
-  color: #FFFFFF;
+  right: -10rpx;
+  top: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0, 0, 0, 0.6);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28rpx;
+  font-size: 24rpx;
+  color: #FFFFFF;
 }
 
 .upload-btn {
-  width: 150rpx;
-  height: 150rpx;
-  border: 2rpx dashed #CCC;
-  border-radius: 16rpx;
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed #E0E0E0;
+  border-radius: 12rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #999;
-  font-size: 24rpx;
+  gap: 8rpx;
 }
 
-.plus {
-  font-size: 44rpx;
+.upload-icon {
+  font-size: 56rpx;
+  color: #D0D0D0;
+}
+
+.upload-text {
+  font-size: 24rpx;
+  color: #B0B0B0;
+}
+
+.category-picker {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 0 30rpx 24rpx;
+}
+
+.category-tag {
+  padding: 12rpx 28rpx;
+  background: #F5F5F5;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.category-tag.active {
+  background: #E8F4EC;
   color: #2E8B57;
 }
 
-.radio-item {
-  display: inline-flex;
-  align-items: center;
-  margin-right: 40rpx;
-  font-size: 28rpx;
-  color: #333;
-}
-
-.publish-actions {
-  display: flex;
-  gap: 20rpx;
-  margin-top: 12rpx;
-  padding: 0 4rpx;
-}
-
-.btn-book,
-.btn-notes {
+.switch-wrapper {
   flex: 1;
-  color: #FFFFFF;
-  border-radius: 40rpx;
-  font-size: 30rpx;
-  font-weight: 600;
-  padding: 22rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-tip {
+  padding: 20rpx 30rpx;
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+.submit-btn {
+  margin: 40rpx 30rpx 20rpx;
+  height: 88rpx;
+  line-height: 88rpx;
   text-align: center;
-}
-
-.btn-book {
   background: linear-gradient(135deg, #2E8B57, #3DA06D);
-  box-shadow: 0 6rpx 20rpx rgba(46, 139, 87, 0.25);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
 }
 
-.btn-notes {
-  background: linear-gradient(135deg, #5B7FFF, #7B9FFF);
-  box-shadow: 0 6rpx 20rpx rgba(91, 127, 255, 0.25);
-}
-
-.btn-book::after,
-.btn-notes::after {
-  border: none;
+.submit-btn.disabled {
+  background: #E0E0E0;
+  color: #AAA;
 }
