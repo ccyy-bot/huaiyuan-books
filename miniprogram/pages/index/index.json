@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "怀院二手书",
-  "usingComponents": {}
+  "usingComponents": {},
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
 }

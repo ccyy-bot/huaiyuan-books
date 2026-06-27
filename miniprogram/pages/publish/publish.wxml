@@ -5,10 +5,10 @@
       <text class="section-title">图书</text>
     </view>
 
-    <view class="isbn-row">
-      <view class="book-publish-btn" bindtap="openBookPublish">
-        <text class="book-publish-icon">📖</text>
-        <text>图书发布</text>
+    <view class="scan-row">
+      <view class="scan-btn" bindtap="scanISBN">
+        <text class="scan-icon">📷</text>
+        <text>扫码识别图书信息</text>
       </view>
     </view>
 
@@ -60,6 +60,10 @@
         <view class="label">原价</view>
         <input type="digit" placeholder="¥ 选填" value="{{bookForm.originPrice}}" bindinput="onBookInput" data-field="originPrice" />
       </view>
+    </view>
+
+    <view class="price-ref" wx:if="{{priceReference}}">
+      <text>📊 同类商品参考价: ¥{{priceReference.low}} ~ ¥{{priceReference.high}}</text>
     </view>
 
     <view class="form-item">

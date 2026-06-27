@@ -69,6 +69,14 @@ Page({
     }
   },
 
+  onPullDownRefresh() {
+    if (this.data.currentTab === 'chat') {
+      this.loadSessions().finally(() => wx.stopPullDownRefresh())
+    } else {
+      this.loadNotifications().finally(() => wx.stopPullDownRefresh())
+    }
+  },
+
   onUnload() {
     this.stopWatch()
   },

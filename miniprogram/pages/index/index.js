@@ -15,6 +15,8 @@ Page({
       { name: CATEGORIES[4], icon: '📌', color: '#F3E5F5' }
     ],
     goodsList: [],
+    recommendList: [],
+    loading: true,
     page: 1,
     pageSize: PAGE_SIZE,
     hasMore: true,
@@ -36,6 +38,7 @@ Page({
       this.loadGoods()
     }
     this._loaded = true
+    this.loadRecommend()
   },
 
   checkUserCampus() {
@@ -73,6 +76,7 @@ Page({
   async loadGoods() {
     const { page, pageSize, currentCategory, keyword } = this.data
     const isSearching = !!keyword
+    this.setData({ loading: true })
     wx.showLoading({ title: isSearching ? '搜索中' : '加载中' })
 
     try {
@@ -160,7 +164,79 @@ Page({
       console.error('加载失败', err)
       wx.showToast({ title: '加载失败', icon: 'none' })
     } finally {
+      this.setData({ loading: false })
       wx.hideLoading()
+    }
+  },
+
+  async loadRecommend() {
+    try {
+      // 获取本地浏览历史中的 goodsId 列表，传给云函数用于排除
+      const history = wx.getStorageSync('history') || []
+      const historyGoodsIds = history.map(h => h.goodsId).filter(Boolean)
+
+      // 调用混合推荐云函数（UserCF + ItemCF）
+      const result = await wx.cloud.callFunction({
+        name: 'getRecommend',
+        data: {
+          limit: 6,
+          historyGoodsIds
+        }
+      })
+
+      if (result.result && result.result.success && result.result.data.length > 0) {
+        // 协同过滤推荐成功
+        let list = await convertCloudImages(result.result.data)
+        list = list.map(goods => ({
+          ...goods,
+          createTimeText: goods.createdAt
+            ? (() => {
+                const d = new Date(goods.createdAt)
+                return `${d.getMonth() + 1}-${d.getDate()}`
+              })()
+            : ''
+        }))
+        this.setData({ recommendList: list })
+        console.log('推荐策略:', result.result.method, result.result.detail)
+        return
+      }
+
+      // 协同过滤数据不足或失败 → 回退到随机推荐
+      this.loadRandomRecommend()
+    } catch (err) {
+      console.error('协同过滤推荐失败，回退随机推荐:', err)
+      this.loadRandomRecommend()
+    }
+  },
+
+  async loadRandomRecommend() {
+    try {
+      const countRes = await db.collection('goods')
+        .where({ status: 'onsale' })
+        .count()
+      const total = countRes.total
+      if (total === 0) return
+
+      const randomSkip = Math.floor(Math.random() * Math.max(total - 6, 1))
+      const res = await db.collection('goods')
+        .where({ status: 'onsale' })
+        .skip(randomSkip)
+        .limit(6)
+        .get()
+
+      let list = await convertCloudImages(res.data)
+      list = list.map(goods => ({
+        ...goods,
+        createTimeText: goods.createdAt
+          ? (() => {
+              const d = new Date(goods.createdAt)
+              return `${d.getMonth() + 1}-${d.getDate()}`
+            })()
+          : ''
+      }))
+      this.setData({ recommendList: list })
+    } catch (err) {
+      console.error('随机推荐加载失败', err)
     }
   },
 

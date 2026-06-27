@@ -1,0 +1,15 @@
+{
+  "name": "getRecommend",
+  "version": "1.0.0",
+  "description": "混合推荐引擎（UserCF + ItemCF）",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

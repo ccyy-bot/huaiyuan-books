@@ -40,6 +40,9 @@ App({
 
   syncUserFromCloud() {
     if (!this.globalData.openid) return
+    // 如果本地缓存未标记为已认证，无需查询云端 users 集合
+    const localUser = this.globalData.userInfo || {}
+    if (!localUser.isVerified) return
 
     const db = wx.cloud.database()
     db.collection('users').where({
@@ -48,6 +51,7 @@ App({
       if (res.data.length > 0) {
         const cloudUser = res.data[0]
         const mergedUserInfo = {
+          ...localUser,
           ...(this.globalData.userInfo || {}),
           college: cloudUser.college,
           name: cloudUser.name,
@@ -63,6 +67,7 @@ App({
         eventBus.emit('userInfoUpdated', mergedUserInfo)
       }
     }).catch(err => {
+      if (err && err.errCode === -502005) return
       console.error('同步云端用户信息失败:', err)
     })
   },

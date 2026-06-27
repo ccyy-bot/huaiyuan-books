@@ -53,7 +53,7 @@
   <view class="bottom-bar">
     <!-- 左侧：分享 + 收藏 -->
     <view class="left-group">
-      <view class="icon-item" bindtap="onShare">
+      <view class="icon-item" bindtap="generatePoster">
         <view class="icon-wrapper">
           <text class="share-emoji">↗</text>
         </view>
@@ -71,6 +71,19 @@
     <view class="right-group">
       <view class="btn btn-gray" bindtap="buyNow">我想要</view>
       <view class="btn btn-green" bindtap="contactSeller">聊一聊</view>
+    </view>
+  </view>
+
+  <canvas type="2d" id="posterCanvas" class="poster-canvas" style="width:750rpx;height:1334rpx;"></canvas>
+
+  <view class="poster-modal" wx:if="{{showPoster}}" catchtap="hidePoster">
+    <view class="poster-mask"></view>
+    <view class="poster-body" catchtap="">
+      <image class="poster-image" src="{{posterUrl}}" mode="widthFix"></image>
+      <view class="poster-actions">
+        <button class="poster-btn" bindtap="savePoster">保存到相册</button>
+        <view class="poster-close" bindtap="hidePoster">关闭</view>
+      </view>
     </view>
   </view>
 </view>

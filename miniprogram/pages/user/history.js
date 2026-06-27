@@ -20,6 +20,11 @@ Page({
     this.loadHistory()
   },
 
+  onPullDownRefresh() {
+    this.loadHistory()
+    wx.stopPullDownRefresh()
+  },
+
   loadHistory() {
     const history = wx.getStorageSync('history') || []
 

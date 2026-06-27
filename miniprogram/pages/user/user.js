@@ -1,7 +1,6 @@
 const app = getApp()
 const db = wx.cloud.database()
 const eventBus = require('../../utils/eventBus')
-const { callCloud } = require('../../utils/request')
 
 Page({
   data: {
@@ -126,6 +125,10 @@ Page({
     wx.navigateTo({ url: '/pages/user/history' })
   },
 
+  goToWanted() {
+    wx.navigateTo({ url: '/pages/user/wanted/wanted' })
+  },
+
   goToVerify() {
     wx.navigateTo({
       url: '/pages/user/verify/verify'
@@ -138,26 +141,5 @@ Page({
       content: '怀院二手书交易平台 V1.0\n开发：大三软著项目\n仅用于学习交流',
       showCancel: false
     })
-  },
-
-  async fixOldImages() {
-    const result = await callCloud('setFilePublic', {}, {
-      loadingText: '处理中...',
-      errorMsg: '修复失败'
-    })
-
-    if (result && result.success) {
-      wx.showModal({
-        title: '修复完成',
-        content: `成功处理 ${result.successCount} 个商品，${result.failCount} 个失败`,
-        showCancel: false
-      })
-    } else if (result && result.message) {
-      wx.showToast({
-        title: result.message,
-        icon: 'none',
-        duration: 3000
-      })
-    }
   }
 })

@@ -13,9 +13,16 @@ exports.main = async (event, context) => {
   try {
     const usersCollection = db.collection('users')
 
-    const existRes = await usersCollection.where({
-      _openid: wxContext.OPENID
-    }).get()
+    // 查询已存在的用户记录（集合不存在时自动创建）
+    let existRes = { data: [] }
+    try {
+      existRes = await usersCollection.where({
+        _openid: wxContext.OPENID
+      }).get()
+    } catch (err) {
+      // 集合不存在时，首次 add 会自动创建
+      if (err.errCode !== -502005) throw err
+    }
 
     const userData = {
       college: formData.college,

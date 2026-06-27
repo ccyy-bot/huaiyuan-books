@@ -1,6 +1,7 @@
 const app = getApp()
 const db = wx.cloud.database()
 const { CATEGORIES, CONDITION_LABELS, MAX_IMAGE_COUNT } = require('../../config/constants')
+const { compressImages } = require('../../utils/compress')
 
 Page({
   data: {
@@ -32,6 +33,8 @@ Page({
       description: ''
     },
 
+    priceReference: null,
+
     sharedForm: {
       campus: '东校区',
       contact: ''
@@ -53,6 +56,20 @@ Page({
       desc: '用于展示卖家信息',
       success: (res) => {
         app.globalData.userInfo = res.userInfo
+      }
+    })
+  },
+
+  scanISBN() {
+    wx.scanCode({
+      onlyFromCamera: false,
+      scanType: ['barCode'],
+      success: (res) => {
+        wx.showToast({ title: '已识别条码, 请手动填写书名等信息', icon: 'none', duration: 2000 })
+      },
+      fail: (err) => {
+        console.error('扫码失败', err)
+        wx.showToast({ title: '扫码取消或失败', icon: 'none' })
       }
     })
   },
@@ -86,11 +103,14 @@ Page({
   },
 
   async uploadImages(files, type) {
-    wx.showLoading({ title: '上传中' })
+    wx.showLoading({ title: '压缩中' })
     const cloudPathPrefix = `goods/${Date.now()}/`
 
     try {
-      const uploadPromises = files.map((file, index) => {
+      const compressedFiles = await compressImages(files)
+      wx.showLoading({ title: '上传中' })
+
+      const uploadPromises = compressedFiles.map((file, index) => {
         return wx.cloud.uploadFile({
           cloudPath: cloudPathPrefix + index + '.jpg',
           filePath: file,
@@ -146,6 +166,11 @@ Page({
   onBookInput(e) {
     const field = e.currentTarget.dataset.field
     this.setData({ [`bookForm.${field}`]: e.detail.value })
+    if (field === 'price') {
+      setTimeout(() => {
+        this.onPriceInput(e.detail.value)
+      }, 500)
+    }
   },
 
   onNotesInput(e) {
@@ -156,6 +181,29 @@ Page({
   onSharedInput(e) {
     const field = e.currentTarget.dataset.field
     this.setData({ [`sharedForm.${field}`]: e.detail.value })
+  },
+
+  async onPriceInput(price) {
+    if (!price || isNaN(Number(price))) return
+    try {
+      const res = await db.collection('goods')
+        .where({
+          category: this.data.bookForm.category,
+          status: 'onsale'
+        })
+        .field({ price: true })
+        .get()
+      if (res.data.length > 0) {
+        const prices = res.data.map(item => item.price).filter(p => typeof p === 'number')
+        if (prices.length > 0) {
+          const min = Math.min(...prices)
+          const max = Math.max(...prices)
+          this.setData({ priceReference: { low: min, high: max } })
+        }
+      }
+    } catch (err) {
+      console.error('价格参考查询失败', err)
+    }
   },
 
   onBookCategoryChange(e) {

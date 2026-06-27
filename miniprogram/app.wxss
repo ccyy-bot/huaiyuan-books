@@ -1,47 +1,313 @@
-/* app.wxss */
+/* ═══════════════════════════════════════════════
+   怀院二手书 · 全局设计系统 v2.0
+   设计趋势：Soft Glass · Bold Gradient · Round Corners
+   ═══════════════════════════════════════════════ */
+
+/* ── 设计令牌 (Design Tokens) ── */
 page {
-  background-color: #F8F8F8;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --color-primary: #6366F1;
+  --color-primary-dark: #4F46E5;
+  --color-primary-light: #EEF2FF;
+  --color-primary-gradient: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #818CF8 100%);
+  --color-accent: #F43F5E;
+  --color-accent-gradient: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
+  --color-accent-soft: #FFE4E6;
+  --color-bg: #F8FAFC;
+  --color-bg-warm: #F7F4F0;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-border: #F1F5F9;
+  --color-divider: #E2E8F0;
+
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-xl: 36rpx;
+  --radius-full: 999rpx;
+
+  --shadow-sm: 0 1rpx 4rpx rgba(0,0,0,0.03);
+  --shadow-md: 0 4rpx 20rpx rgba(0,0,0,0.05);
+  --shadow-lg: 0 8rpx 40rpx rgba(0,0,0,0.08);
+  --shadow-float: 0 16rpx 48rpx rgba(0,0,0,0.10);
+
+  --font-xs: 22rpx;
+  --font-sm: 24rpx;
+  --font-base: 28rpx;
+  --font-md: 30rpx;
+  --font-lg: 34rpx;
+  --font-xl: 40rpx;
+  --font-2xl: 48rpx;
+
+  --safe-bottom: constant(safe-area-inset-bottom);
+  --safe-bottom: env(safe-area-inset-bottom);
+
+  background-color: var(--color-bg);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-text-primary);
+  font-size: var(--font-base);
+  line-height: 1.6;
 }
 
+/* 页面内容容器半透明 */
+.page,
 .container {
-  padding: 20rpx;
+  background: rgba(248, 250, 252, 0.88) !important;
 }
 
-/* 主题色 */
-.primary-color {
-  color: #2E8B57;
-}
-.primary-bg {
-  background-color: #2E8B57;
-}
-.border-primary {
-  border-color: #2E8B57;
+/* ── 全局容器 ── */
+.container {
+  padding: 24rpx;
 }
 
-/* 卡片样式 */
+/* ── 主题色工具类 ── */
+.primary-color { color: var(--color-primary); }
+.primary-bg { background: var(--color-primary); }
+.accent-color { color: var(--color-accent); }
+.accent-bg { background: var(--color-accent); }
+
+/* ── 卡片基础 ── */
 .card {
-  background-color: #FFFFFF;
-  border-radius: 16rpx;
-  padding: 20rpx;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.03);
+  box-shadow: var(--shadow-md);
+  border: 1rpx solid rgba(0,0,0,0.03);
 }
 
-/* 按钮样式 */
+/* ── 按钮系统 ── */
 .btn-primary {
-  background-color: #2E8B57;
+  background: var(--color-primary-gradient);
   color: #FFFFFF;
-  border-radius: 40rpx;
-  font-size: 28rpx;
-  padding: 16rpx 40rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-base);
+  font-weight: 600;
+  padding: 18rpx 48rpx;
   border: none;
+  box-shadow: 0 6rpx 20rpx rgba(99, 102, 241, 0.30);
+  letter-spacing: 1rpx;
+  transition: all 0.2s ease;
 }
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3rpx 10rpx rgba(16, 185, 129, 0.20);
+}
+.btn-primary[disabled],
+.btn-primary.disabled {
+  background: #E5E7EB;
+  color: #9CA3AF;
+  box-shadow: none;
+  transform: none;
+}
+
 .btn-outline {
-  background-color: transparent;
-  color: #2E8B57;
-  border: 1px solid #2E8B57;
-  border-radius: 40rpx;
-  font-size: 28rpx;
-  padding: 16rpx 40rpx;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-base);
+  font-weight: 600;
+  padding: 18rpx 48rpx;
+  transition: all 0.2s ease;
+}
+.btn-outline:active {
+  background: var(--color-primary-light);
+  transform: scale(0.97);
+}
+
+.btn-accent {
+  background: var(--color-accent-gradient);
+  color: #FFFFFF;
+  border-radius: var(--radius-full);
+  font-size: var(--font-base);
+  font-weight: 600;
+  padding: 18rpx 48rpx;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(244, 63, 94, 0.30);
+  letter-spacing: 1rpx;
+}
+.btn-accent:active {
+  transform: scale(0.97);
+}
+
+/* ── 通用页面头部 ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  background: var(--color-surface);
+  border-bottom: 1rpx solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.page-header-back {
+  font-size: 44rpx;
+  color: var(--color-text-primary);
+  padding: 8rpx 12rpx;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+.page-header-title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-right: 72rpx;
+}
+
+/* ── 空状态 ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 48rpx 0;
+}
+.empty-state-icon {
+  font-size: 120rpx;
+  margin-bottom: 28rpx;
+  opacity: 0.4;
+}
+.empty-state-text {
+  font-size: var(--font-base);
+  color: var(--color-text-muted);
+  margin-bottom: 8rpx;
+}
+.empty-state-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* ── 底部安全区 ── */
+.safe-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+
+/* ── 加载动画 ── */
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.3); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ── 淡入动画 ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ═══════════════════════════════
+   骨架屏系统
+   ═══════════════════════════════ */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #E5E7EB 25%, #F3F4F6 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+.skeleton-circle {
+  border-radius: 50%;
+}
+.skeleton-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-sm);
+}
+.skeleton-img {
+  width: 100%;
+  height: 300rpx;
+  background: linear-gradient(90deg, #E5E7EB 25%, #E8EAED 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+.skeleton-text {
+  height: 28rpx;
+  background: linear-gradient(90deg, #E5E7EB 25%, #E8EAED 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+.skeleton-text-short { width: 60%; }
+.skeleton-text-medium { width: 80%; }
+.skeleton-text-long { width: 100%; }
+.skeleton-price {
+  height: 36rpx;
+  width: 120rpx;
+  background: linear-gradient(90deg, #E5E7EB 25%, #E8EAED 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  border-radius: 8rpx;
+}
+.skeleton-avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #E5E7EB 25%, #E8EAED 50%, #E5E7EB 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════
+   暗色模式 CSS 变量
+   通过 page[data-theme="dark"] 切换
+   ═══════════════════════════════ */
+page[data-theme="dark"] {
+  --color-primary: #818CF8;
+  --color-primary-dark: #6366F1;
+  --color-primary-light: #1E1B4B;
+  --color-accent: #FB7185;
+  --color-accent-soft: #4C0519;
+  --color-bg: #0F172A;
+  --color-surface: #1E293B;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-border: #334155;
+  --color-divider: #334155;
+}
+
+/* ── 无障碍优化 ── */
+[aria-label] {
+  /* 辅助技术可识别 */
+}
+[role="button"],
+view[bindtap],
+view[catchtap] {
+  cursor: pointer;
+}
+.sr-only {
+  position: absolute;
+  width: 1rpx;
+  height: 1rpx;
+  padding: 0;
+  margin: -1rpx;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 后台 Canvas 隐藏 (海报生成用) */
+.poster-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+  width: 750rpx;
+  height: 1334rpx;
 }

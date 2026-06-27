@@ -1,5 +1,7 @@
 {
+  "usingComponents": {},
   "navigationBarTitleText": "浏览记录",
   "navigationBarBackgroundColor": "#2E8B57",
-  "navigationBarTextStyle": "white"
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
 }

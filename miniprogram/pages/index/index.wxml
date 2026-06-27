@@ -12,8 +12,49 @@
       <text class="search-icon-fallback">🔍</text>
     </view>
     <input placeholder="搜教材、小说、考研资料..." placeholder-class="placeholder" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" value="{{keyword}}" />
-    <view wx:if="{{keyword}}" class="clear-btn" bindtap="clearSearch">×</view>
-    <view class="search-btn" bindtap="onSearch">搜索</view>
+    <view wx:if="{{keyword}}" class="clear-btn" bindtap="clearSearch" aria-label="清除搜索">×</view>
+    <view class="search-btn" bindtap="onSearch" aria-label="搜索">搜索</view>
+  </view>
+
+  <!-- ═══════════ 猜你喜欢 ═══════════ -->
+  <view wx:if="{{recommendList.length>0 && !loading}}" class="recommend-section">
+    <view class="recommend-header">
+      <text class="recommend-title">猜你喜欢</text>
+      <text class="recommend-hint">为你精选</text>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x enable-flex>
+      <view
+        class="recommend-card"
+        wx:for="{{recommendList}}"
+        wx:key="_id"
+        bindtap="goToDetail"
+        data-id="{{item._id}}"
+        aria-label="查看{{item.name}}详情"
+      >
+        <image class="recommend-img" src="{{item.cover || '/images/default-cover.png'}}" mode="aspectFill" lazy-load />
+        <view class="recommend-info">
+          <text class="recommend-name">{{item.name}}</text>
+          <view class="recommend-price">
+            <text class="recommend-symbol">¥</text>
+            <text class="recommend-value">{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- ═══════════ 骨架屏 ── 首次加载占位 ═══════════ -->
+  <view wx:if="{{loading}}" class="skeleton-area">
+    <block wx:for="{{[1,2,3,4]}}" wx:key="*this">
+      <view class="skeleton-card">
+        <view class="skeleton-img"></view>
+        <view class="skeleton-card-body">
+          <view class="skeleton-text" style="width:80%"></view>
+          <view class="skeleton-text" style="width:55%"></view>
+          <view class="skeleton-text skeleton-text-short" style="width:40%"></view>
+        </view>
+      </view>
+    </block>
   </view>
 
   <view class="section-label">商品分类</view>
@@ -24,6 +65,7 @@
       wx:key="name"
       bindtap="onCategoryTap"
       data-category="{{item.name}}"
+      aria-label="{{item.name}}分类"
     >
       <text class="chip-icon">{{item.icon}}</text>
       <text>{{item.name}}</text>
@@ -32,7 +74,7 @@
 
   <view class="goods-waterfall">
     <block wx:for="{{goodsList}}" wx:key="_id">
-      <view class="goods-card {{item.isSold || item.isRemoved ? 'disabled' : ''}}" bindtap="goToDetail" data-id="{{item._id}}">
+      <view class="goods-card {{item.isSold || item.isRemoved ? 'disabled' : ''}}" bindtap="goToDetail" data-id="{{item._id}}" aria-label="查看{{item.name}}详情">
         <view class="goods-img-wrap">
           <image class="goods-img" src="{{item.cover || '/images/default-cover.png'}}" mode="aspectFill" lazy-load />
           <view class="condition-badge" wx:if="{{!item.isSold && !item.isRemoved}}">

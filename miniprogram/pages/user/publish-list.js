@@ -24,6 +24,10 @@ Page({
     this.loadGoods()
   },
 
+  onPullDownRefresh() {
+    this.loadGoods().finally(() => wx.stopPullDownRefresh())
+  },
+
   async loadGoods() {
     const openid = app.globalData.openid
     if (!openid) {
